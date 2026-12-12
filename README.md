@@ -86,39 +86,6 @@ The project follows an end-to-end data streaming architecture:
 8. **AWS Glue Data Catalog** – Creates metadata tables for the stored stock market data.
 9. **Amazon Athena** – Executes SQL queries directly on the data stored in Amazon S3.
 
-### 🔄 Data Flow
-
-```text
-Historical Stock Market CSV Dataset
-                 |
-                 ▼
-          Python + Pandas
-                 |
-                 ▼
-           Kafka Producer
-                 |
-                 ▼
-        Apache Kafka on EC2
-                 |
-                 ▼
-           Kafka Consumer
-                 |
-                 ▼
-             Amazon S3
-                 |
-                 ▼
-          AWS Glue Crawler
-                 |
-                 ▼
-         AWS Glue Data Catalog
-                 |
-                 ▼
-           Amazon Athena
-                 |
-                 ▼
-          SQL Data Analysis
-```
-
 ---
 
 ## 🔄 Project Implementation Approach
