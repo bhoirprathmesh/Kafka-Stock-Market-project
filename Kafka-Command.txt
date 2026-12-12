@@ -1,0 +1,107 @@
+1. Download and extract Kafka
+---wget https://downloads.apache.org/kafka/3.9.2/kafka_2.13-3.9.2.tgz
+
+---tar -xvf kafka_2.13-3.9.2.tgz
+
+****************************************************************************
+2. Install Java 17
+First check your existing Java version:
+---java -version
+
+Install Java 17 on Amazon Linux:
+---sudo yum install java-17-amazon-corretto-devel -y
+
+Check Java again:
+---java -version
+You should see Java 17.
+
+Note: Kafka 3.9 supports Java 8, 11, 17 and 21, but Java 8 is deprecated. Java 17 is my recommendation. 
+
+***************************************************************************
+3. Enter Kafka directory
+---cd kafka_2.13-3.9.2
+
+**************************************************************************
+4. Start ZooKeeper
+Open your first SSH terminal:
+---bin/zookeeper-server-start.sh config/zookeeper.properties
+Keep this terminal running.
+
+****************************************************************************
+5. Start Kafka server
+Open another SSH terminal and connect to the same EC2 instance.
+
+Run:
+---export KAFKA_HEAP_OPTS="-Xmx256M -Xms128M"
+
+---cd kafka_2.13-3.9.2
+
+---bin/kafka-server-start.sh config/server.properties
+
+******************************************************************************
+6. Configure Kafka for public IP
+Before starting Kafka, edit the configuration in another terminal:
+---cd kafka_2.13-3.9.2
+
+---sudo nano config/server.properties
+
+Find listeners and advertised.listeners.
+Configure them as follows:
+properties
+listeners=PLAINTEXT://0.0.0.0:9092
+
+advertised.listeners=PLAINTEXT://YOUR_EC2_PUBLIC_IP:9092
+Replace YOUR_EC2_PUBLIC_IP with your actual EC2 public IPv4 address.
+
+Save the file:
+Press Ctrl + O
+Press Enter
+Press Ctrl + X
+
+Now start the Kafka server using step 5.
+
+*********************************************************************************
+7. Create a Kafka topic
+Open another SSH terminal:
+---cd kafka_2.13-3.9.2
+
+---bin/kafka-topics.sh --create --topic demo_test --bootstrap-server YOUR_EC2_PUBLIC_IP:9092 --replication-factor 1 --partitions 1
+
+Example:
+---bin/kafka-topics.sh --create --topic demo_test --bootstrap-server 13.201.80.245:9092 --replication-factor 1 --partitions 1
+
+
+Expected output: 
+Created topic demo_test.
+
+*********************************************************************************
+8. Start Producer
+Open another SSH terminal:
+---cd kafka_2.13-3.9.2
+
+---bin/kafka-console-producer.sh --topic demo_test --bootstrap-server YOUR_EC2_PUBLIC_IP:9092
+
+Example:
+---bin/kafka-console-producer.sh --topic demo_test --bootstrap-server 13.201.80.245:9092
+
+
+Now type some messages:
+Hello Kafka
+Welcome to Apache Kafka
+Testing Kafka Producer
+
+**********************************************************************************
+9. Start Consumer
+Open another SSH terminal:
+---cd kafka_2.13-3.9.2
+
+---bin/kafka-console-consumer.sh --topic demo_test --bootstrap-server YOUR_EC2_PUBLIC_IP:9092
+
+Example:
+---bin/kafka-console-consumer.sh --topic demo_test --bootstrap-server 13.201.80.245:9092
+
+
+You should see the messages sent by your producer.
+--------------------------------
+
+
