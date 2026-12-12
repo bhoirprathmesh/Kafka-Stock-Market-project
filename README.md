@@ -72,6 +72,7 @@ The following tools and platforms were used in this project:
 ---
 
 ## 🏗️ Project Architecture
+![Architecture](Architecture.jpg)
 
 The project follows an end-to-end data streaming architecture:
 
